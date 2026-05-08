@@ -1,0 +1,69 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * { font-family: 'Sora', sans-serif; }
+  body { background: #0A0F1E; color: #E2E8F0; }
+  code, .font-mono { font-family: 'JetBrains Mono', monospace; }
+}
+
+@layer components {
+  .glow-card {
+    transition: all 0.3s ease;
+    border: 1px solid rgba(59, 130, 246, 0.1);
+  }
+  .glow-card:hover {
+    border-color: rgba(59, 130, 246, 0.4);
+    box-shadow: 0 0 20px rgba(59, 130, 246, 0.15), 0 0 40px rgba(59, 130, 246, 0.05);
+  }
+
+  .grid-bg {
+    background-image:
+      linear-gradient(rgba(59, 130, 246, 0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(59, 130, 246, 0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+
+  .btn-primary {
+    @apply px-6 py-2.5 bg-blue-500 text-white font-medium rounded-lg hover:bg-blue-600 transition-all duration-200 active:scale-95;
+  }
+  .btn-secondary {
+    @apply px-6 py-2.5 bg-transparent text-blue-400 font-medium rounded-lg border border-blue-500/30 hover:bg-blue-500/10 transition-all duration-200;
+  }
+
+  .stat-card {
+    @apply glow-card bg-[#111827] rounded-xl p-5;
+  }
+
+  .input-field {
+    @apply w-full px-4 py-2.5 bg-[#1E293B] border border-slate-700 rounded-lg text-slate-200 placeholder-slate-500 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-colors;
+  }
+
+  .badge-easy { @apply text-xs font-medium px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400; }
+  .badge-medium { @apply text-xs font-medium px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-400; }
+  .badge-hard { @apply text-xs font-medium px-2 py-0.5 rounded-full bg-red-500/15 text-red-400; }
+
+  .scrollbar-thin::-webkit-scrollbar { width: 6px; }
+  .scrollbar-thin::-webkit-scrollbar-track { background: #1E293B; }
+  .scrollbar-thin::-webkit-scrollbar-thumb { background: #475569; border-radius: 3px; }
+  .scrollbar-thin::-webkit-scrollbar-thumb:hover { background: #64748B; }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 5px rgba(59, 130, 246, 0.2); }
+  50% { box-shadow: 0 0 20px rgba(59, 130, 246, 0.4); }
+}
+
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in { animation: fade-in 0.5s ease-out forwards; }
+.animate-pulse-glow { animation: pulse-glow 2s ease-in-out infinite; }
