@@ -5,10 +5,11 @@ import ProtectedRoute from './components/ProtectedRoute';
 import Landing from './pages/Landing';
 import Auth from './pages/Auth';
 import Dashboard from './pages/Dashboard';
-import Practice from './pages/Practice';
-import Resume from './pages/Resume';
-import Aptitude from './pages/Aptitude';
-import Resources from './pages/Resources';
+import SOSPage from './pages/SOS';
+import Contacts from './pages/Contacts';
+import Incidents from './pages/Incidents';
+import Profile from './pages/Profile';
+import HelperMap from './pages/HelperMap';
 import Admin from './pages/Admin';
 
 function AppContent() {
@@ -23,10 +24,11 @@ function AppContent() {
         <Route path="/login" element={<Auth />} />
         <Route path="/register" element={<Auth />} />
         <Route path="/dashboard" element={<ProtectedRoute><Dashboard /></ProtectedRoute>} />
-        <Route path="/practice" element={<ProtectedRoute><Practice /></ProtectedRoute>} />
-        <Route path="/resume" element={<ProtectedRoute><Resume /></ProtectedRoute>} />
-        <Route path="/aptitude" element={<ProtectedRoute><Aptitude /></ProtectedRoute>} />
-        <Route path="/resources" element={<ProtectedRoute><Resources /></ProtectedRoute>} />
+        <Route path="/sos" element={<ProtectedRoute><SOSPage /></ProtectedRoute>} />
+        <Route path="/contacts" element={<ProtectedRoute><Contacts /></ProtectedRoute>} />
+        <Route path="/incidents" element={<ProtectedRoute><Incidents /></ProtectedRoute>} />
+        <Route path="/profile" element={<ProtectedRoute><Profile /></ProtectedRoute>} />
+        <Route path="/helper-map" element={<ProtectedRoute helperOnly><HelperMap /></ProtectedRoute>} />
         <Route path="/admin" element={<ProtectedRoute adminOnly><Admin /></ProtectedRoute>} />
       </Routes>
     </div>
